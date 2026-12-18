@@ -1,22 +1,16 @@
-export {
-  fileComplianceDocument,
-  flagLegacyTrapCitation,
-  publishCitationCatalog,
-  registerMarketParticipant,
-  verifyCitationAgainstEcfr,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  CitationCatalog,
-  ComplianceDocument,
-  GovernanceArtifact,
-  MarketParticipant,
-  ProcurementObligation,
-  RegulatoryCitation,
+  RepositoryAnchor,
+  Iso3166UsaEpaConceptNode,
+  Iso3166UsaEpaCrosswalkEdge,
+  Iso3166UsaEpaReceipt,
+  Iso3166UsaEpaSchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

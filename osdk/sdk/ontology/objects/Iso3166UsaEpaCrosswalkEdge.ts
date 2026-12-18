@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CitationCatalog } from './CitationCatalog.js';
+import type { Iso3166UsaEpaConceptNode } from './Iso3166UsaEpaConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace GovernanceArtifact {
+export namespace Iso3166UsaEpaCrosswalkEdge {
   export type PropertyKeys =
-    | 'artifactTitle'
-    | 'artifactType'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'headRole'
-    | 'isPubliclyAccessible'
-    | 'ooyakeId'
-    | 'socialImpactCommitments'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governedCatalogs: CitationCatalog.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166UsaEpaConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ArtifactTitle'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly artifactTitle: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ArtifactType'
+     *   display name: 'ConceptNodeId'
      */
-    readonly artifactType: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,15 +58,15 @@ export namespace GovernanceArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -81,27 +82,33 @@ export namespace GovernanceArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'HeadRole'
+     *   display name: 'MappingRelation'
      */
-    readonly headRole: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsPubliclyAccessible'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isPubliclyAccessible: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OoyakeId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly ooyakeId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SocialImpactCommitments'
+     *   display name: 'TargetConceptCode'
      */
-    readonly socialImpactCommitments: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace GovernanceArtifact {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<GovernanceArtifact, GovernanceArtifact.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166UsaEpaCrosswalkEdge, Iso3166UsaEpaCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernanceArtifact.Props = keyof GovernanceArtifact.Props,
-  > = $Osdk.Instance<GovernanceArtifact, OPTIONS, K>;
+    K extends keyof Iso3166UsaEpaCrosswalkEdge.Props = keyof Iso3166UsaEpaCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166UsaEpaCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernanceArtifact.Props = keyof GovernanceArtifact.Props,
+    K extends keyof Iso3166UsaEpaCrosswalkEdge.Props = keyof Iso3166UsaEpaCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface GovernanceArtifact extends $ObjectTypeDefinition {
+export interface Iso3166UsaEpaCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'GovernanceArtifact';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Iso3166UsaEpaCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: GovernanceArtifact.ObjectSet;
-    props: GovernanceArtifact.Props;
-    linksType: GovernanceArtifact.Links;
-    strictProps: GovernanceArtifact.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'GovernanceArtifact';
-    description: 'A governance document or policy artifact governing the EPA compliance service blueprint, including organizational structure and social-impact commitments.';
-    displayName: 'Governance Artifact';
+    objectSet: Iso3166UsaEpaCrosswalkEdge.ObjectSet;
+    props: Iso3166UsaEpaCrosswalkEdge.Props;
+    linksType: Iso3166UsaEpaCrosswalkEdge.Links;
+    strictProps: Iso3166UsaEpaCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166UsaEpaCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-USA-EPA concepts to external registries.';
+    displayName: 'ISO3166-USA-EPA Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +160,30 @@ export interface GovernanceArtifact extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governedCatalogs: $ObjectMetadata.Link<CitationCatalog, true>;
+      sourceConcept: $ObjectMetadata.Link<Iso3166UsaEpaConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ArtifactTitle'
+       *   display name: 'CanonicalTargetId'
        */
-      artifactTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ArtifactType'
+       *   display name: 'ConceptNodeId'
        */
-      artifactType: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,15 +193,15 @@ export interface GovernanceArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +217,33 @@ export interface GovernanceArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HeadRole'
+       *   display name: 'MappingRelation'
        */
-      headRole: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsPubliclyAccessible'
+       *   display name: 'OntologyVerificationState'
        */
-      isPubliclyAccessible: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OoyakeId'
+       *   display name: 'RepositoryAnchorId'
        */
-      ooyakeId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SocialImpactCommitments'
+       *   display name: 'TargetConceptCode'
        */
-      socialImpactCommitments: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface GovernanceArtifact extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.GovernanceArtifact';
+    rid: 'ri.Iso3166UsaEpaCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const GovernanceArtifact = {
+export const Iso3166UsaEpaCrosswalkEdge = {
   type: 'object',
-  apiName: 'GovernanceArtifact',
+  apiName: 'Iso3166UsaEpaCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.GovernanceArtifact',
+    rid: 'ri.Iso3166UsaEpaCrosswalkEdge',
   },
-} satisfies GovernanceArtifact & { internalDoNotUseMetadata: { rid: string } } as GovernanceArtifact;
+} satisfies Iso3166UsaEpaCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Iso3166UsaEpaCrosswalkEdge;

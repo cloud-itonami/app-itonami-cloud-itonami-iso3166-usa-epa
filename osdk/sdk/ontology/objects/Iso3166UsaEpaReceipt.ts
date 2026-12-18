@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CitationCatalog } from './CitationCatalog.js';
-import type { ProcurementObligation } from './ProcurementObligation.js';
+import type { Iso3166UsaEpaSchemeEntry } from './Iso3166UsaEpaSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,40 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RegulatoryCitation {
+export namespace Iso3166UsaEpaReceipt {
   export type PropertyKeys =
-    | 'citationHat'
-    | 'citationTopic'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isLegacyTrap'
-    | 'labelDescription'
-    | 'machineEndpoint'
-    | 'retrievalDate'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly containingCatalog: $SingleLinkAccessor<CitationCatalog>;
-    readonly supportedObligations: ProcurementObligation.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166UsaEpaSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CitationHat'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly citationHat: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CitationTopic'
-     */
-    readonly citationTopic: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,12 +58,6 @@ export namespace RegulatoryCitation {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -83,27 +70,39 @@ export namespace RegulatoryCitation {
     /**
      *   property status: active
      *
-     *   display name: 'IsLegacyTrap'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isLegacyTrap: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LabelDescription'
+     *   display name: 'ReceiptId'
      */
-    readonly labelDescription: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'MachineEndpoint'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly machineEndpoint: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RetrievalDate'
+     *   display name: 'RootCid'
      */
-    readonly retrievalDate: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace RegulatoryCitation {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RegulatoryCitation, RegulatoryCitation.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166UsaEpaReceipt, Iso3166UsaEpaReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegulatoryCitation.Props = keyof RegulatoryCitation.Props,
-  > = $Osdk.Instance<RegulatoryCitation, OPTIONS, K>;
+    K extends keyof Iso3166UsaEpaReceipt.Props = keyof Iso3166UsaEpaReceipt.Props,
+  > = $Osdk.Instance<Iso3166UsaEpaReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegulatoryCitation.Props = keyof RegulatoryCitation.Props,
+    K extends keyof Iso3166UsaEpaReceipt.Props = keyof Iso3166UsaEpaReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RegulatoryCitation extends $ObjectTypeDefinition {
+export interface Iso3166UsaEpaReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RegulatoryCitation';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Iso3166UsaEpaReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RegulatoryCitation.ObjectSet;
-    props: RegulatoryCitation.Props;
-    linksType: RegulatoryCitation.Links;
-    strictProps: RegulatoryCitation.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'RegulatoryCitation';
-    description: 'A single byte-exact citation entry from the eCFR versioner API, recording the label description, retrieval date, and machine endpoint for a USA-EPA regulatory provision.';
-    displayName: 'Regulatory Citation';
+    objectSet: Iso3166UsaEpaReceipt.ObjectSet;
+    props: Iso3166UsaEpaReceipt.Props;
+    linksType: Iso3166UsaEpaReceipt.Links;
+    strictProps: Iso3166UsaEpaReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166UsaEpaReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-USA-EPA.';
+    displayName: 'ISO3166-USA-EPA Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,31 +160,24 @@ export interface RegulatoryCitation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      containingCatalog: $ObjectMetadata.Link<CitationCatalog, false>;
-      supportedObligations: $ObjectMetadata.Link<ProcurementObligation, true>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166UsaEpaSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CitationHat'
+       *   display name: 'CanonicalTargetId'
        */
-      citationHat: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CitationTopic'
-       */
-      citationTopic: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,12 +193,6 @@ export interface RegulatoryCitation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -213,27 +205,39 @@ export interface RegulatoryCitation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsLegacyTrap'
+       *   display name: 'OntologyVerificationState'
        */
-      isLegacyTrap: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LabelDescription'
+       *   display name: 'ReceiptId'
        */
-      labelDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MachineEndpoint'
+       *   display name: 'RepositoryAnchorId'
        */
-      machineEndpoint: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RetrievalDate'
+       *   display name: 'RootCid'
        */
-      retrievalDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface RegulatoryCitation extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.RegulatoryCitation';
+    rid: 'ri.Iso3166UsaEpaReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RegulatoryCitation = {
+export const Iso3166UsaEpaReceipt = {
   type: 'object',
-  apiName: 'RegulatoryCitation',
+  apiName: 'Iso3166UsaEpaReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RegulatoryCitation',
+    rid: 'ri.Iso3166UsaEpaReceipt',
   },
-} satisfies RegulatoryCitation & { internalDoNotUseMetadata: { rid: string } } as RegulatoryCitation;
+} satisfies Iso3166UsaEpaReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166UsaEpaReceipt;
